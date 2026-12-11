@@ -1002,7 +1002,7 @@ function run(){
  els.forEach(function(el){
   if(el.querySelector('p,div,li,img,video,br')) return;
   var lh=parseFloat(getComputedStyle(el).lineHeight)||parseFloat(getComputedStyle(el).fontSize)*1.5;
-  if(el.getBoundingClientRect().height<lh*1.6) return;
+  if(el.offsetHeight<lh*1.6) return;
   var h=el.innerHTML;
   // 의존명사 붙이기
   h=h.replace(/([^\s<>]+) (점|것|수|때|곳|중|등|만큼|뒤|전|후)(?=[\s,.을를이가은는에의과와도로])/g,'<span class="nw">$1 $2</span>');
@@ -1019,7 +1019,7 @@ function run(){
   el.innerHTML=parts.map(function(x){return '<span class="wfc">'+x.replace(/^ +/,'')+'</span>';}).join(' ');
   el.querySelectorAll('.wfc').forEach(function(sp){
    sp.style.whiteSpace='nowrap';
-   if(sp.getBoundingClientRect().width>W-6) sp.style.whiteSpace='';
+   if(sp.offsetWidth>W-6) sp.style.whiteSpace='';
   });
  });
 }
